@@ -2,7 +2,7 @@ package edu.pzks.security25.archer;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-
+import org.springframework.http.ResponseEntity;
 import java.util.List;
 
 
@@ -46,6 +46,19 @@ public class ArcherRestController {
         return service.update(archer);
     }
 
+    @GetMapping("user")
+    public String HelloUser(){
+        return "hello user";
+    }
 
+    @GetMapping("admin")
+    public String HelloAdmin(){
+        return "Hello Admin!";
+    }
+
+    @GetMapping("uncknow")
+    public String HelloUncknow(){
+        return "Hello Uncknow!";
+    }
 }
 
