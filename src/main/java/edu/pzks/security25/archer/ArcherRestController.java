@@ -20,10 +20,10 @@ public class ArcherRestController {
 
     private final ArcherService service;
 
-//    @GetMapping
-//    public List<Archer> getItems() {
-//        return service.getAll();
-//    }
+    @GetMapping
+    public List<Archer> getItems() {
+        return service.getAll();
+    }
 
     @GetMapping("/{id}")
     public Archer getOneItem(@PathVariable String id) {
