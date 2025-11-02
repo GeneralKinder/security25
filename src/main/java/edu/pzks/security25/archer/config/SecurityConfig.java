@@ -1,3 +1,13 @@
+/*
+    @author     PC
+    @project    IntelliJ IDEA
+    @class  Object
+    @version 1.0.0
+    @since 01.11.2025 - 16.15
+*/
+
+
+
 package edu.pzks.security25.archer.config;
 
 import org.springframework.context.annotation.Bean;
@@ -12,17 +22,11 @@ import org.springframework.security.config.Customizer;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-                .csrf(csrf -> csrf.disable())
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
+        http.csrf(csrf -> csrf.disable())
 
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/archers/**").authenticated()
-                        .anyRequest().permitAll()
-                )
-
-
+                .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults());
 
         return http.build();
