@@ -30,31 +30,12 @@ public class ArcherRestController {
         return service.getById(id);
     }
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable String id) {
-        service.deleteById(id);
-    }
-
-
-    @PostMapping
-    public Archer createArcher(@RequestBody Archer archer) {
-        return service.create(archer);
-    }
-
-    @PutMapping
-    public Archer update(@RequestBody Archer archer) {
-        return service.update(archer);
-    }
 
     @GetMapping("user")
     public String HelloUser(){
         return "hello user";
     }
 
-    @GetMapping("admin")
-    public String HelloAdmin(){
-        return "Hello Admin!";
-    }
 
     @GetMapping("uncknow")
     public String HelloUncknow(){
