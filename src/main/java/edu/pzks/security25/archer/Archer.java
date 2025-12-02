@@ -10,6 +10,7 @@ package edu.pzks.security25.archer;
 
 import lombok.*;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.domain.Auditable;
 
 import java.time.LocalDateTime;
 
@@ -20,7 +21,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 @ToString
-public class Archer {
+public class Archer extends AuditMetaData {
 
     @Id
     private String id;
