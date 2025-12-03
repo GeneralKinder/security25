@@ -10,8 +10,11 @@
 
 package edu.pzks.security25.config;
 
+import org.springframework.aop.Advisor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.User;
@@ -24,8 +27,14 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.config.Customizer;
 
 @Configuration
+@EnableMethodSecurity
 @EnableWebSecurity
 public class SecurityConfig {
+
+    public static Advisor preAuthorizeMethodInterceptor() {
+        return AuthorizationManagerBeforeMethodInterceptor.preAuthorize();
+    }
+
 
     @Bean
     public static PasswordEncoder passwordEncoder() {
@@ -39,8 +48,8 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(req ->
                         req.requestMatchers("/index.html").permitAll()
-                                .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
-                                .requestMatchers("/api/v1/archers/**").hasAnyRole("USER","ADMIN")
+                      //          .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                    //            .requestMatchers("/api/v1/archers/**").hasAnyRole("USER","ADMIN")
                                 .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults());
 
