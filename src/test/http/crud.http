@@ -1,0 +1,53 @@
+### GET All ARCHERS
+GET http://localhost:8080/api/v1/archers
+
+###
+
+### GET ONE ARCHER
+GET http://localhost:8080/api/v1/archers/2
+
+###
+
+### DELETE ONE ARCHER
+DELETE http://localhost:8080/api/v1/archers/3
+
+###
+
+### CREATE ONE ARCHER
+POST http://localhost:8080/api/v1/archers
+Content-Type: application/json
+
+{
+  "name": "name4",
+  "description": "d4"
+}
+
+###
+
+### UPDATE ONE ARCHER
+PUT http://localhost:8080/api/v1/archers
+Content-Type: application/json
+
+{
+  "id": "4",
+  "name": "name44",
+  "description": "d44"
+}
+
+###
+
+### GET ONE ARCHER
+GET http://localhost:8080/api/v1/archers/user
+Accept: text/plain
+###
+
+### GET ONE ARCHER
+GET http://localhost:8080/api/v1/archers/admin
+Accept: text/plain
+###
+
+### GET ONE ARCHER
+GET http://localhost:8080/api/v1/archers/uncknow
+Accept: text/plain
+###
+
